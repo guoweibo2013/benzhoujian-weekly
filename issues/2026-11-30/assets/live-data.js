@@ -1,5 +1,5 @@
 window.__BENZHOUJIAN_LIVE__ = {
-  "generated_at": "2026-11-30T14:39:01+08:00",
+  "generated_at": "2026-11-30T14:40:30+08:00",
   "commentary": {
     "topic": "最新时评 · 技术与教育",
     "title": "技术进入教育，需要一点“谦逊”",
