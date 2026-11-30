@@ -77,7 +77,11 @@
                 ${escapeHTML(brief.title)}
               </a>
             </h3>
-            <p>${escapeHTML(brief.summary)}</p>
+            <p class="brief-summary">${escapeHTML(brief.summary)}</p>
+            <div class="brief-comment">
+              <span>短评</span>
+              <p>${escapeHTML(brief.comment || "这条新闻为理解公共议题提供了一个新的观察入口。")}</p>
+            </div>
             <div class="brief-source">
               <span>${escapeHTML(brief.source)}</span>
               <time datetime="${escapeHTML(brief.published_at)}">${formatTime(brief.published_at)}</time>

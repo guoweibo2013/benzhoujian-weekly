@@ -26,7 +26,7 @@ TZ = ZoneInfo("Asia/Shanghai")
 
 GROUP_RULES = [
     ("航天", r"神舟|长征|航天|卫星|火箭|一箭|飞船"),
-    ("经济", r"PMI|制造业|消费|产业|统计|就业|投资"),
+    ("经济", r"PMI|制造业|消费|就业|统计|金融|投资|市场"),
     ("生态", r"河长|生态|环境|绿色|河湖|水利|垃圾|大气"),
     ("科技", r"人工智能|AI|数智|科技|物联网|机器人|芯片"),
     ("文化", r"非遗|文化|教育|校园|学校|阅读|展览|开幕"),
@@ -43,6 +43,18 @@ COMMENTARY_ANGLES = {
     "economy": ["增长与质量", "效率与公平", "市场与规则", "短期与长期"],
     "culture": ["传承与创新", "个体与公共", "形式与内涵", "守正与开放"],
     "default": ["事实与观点", "问题与原因", "规则与责任", "价值与选择"],
+}
+
+CATEGORY_COMMENTS = {
+    "航天": "重大航天任务的稳定推进，既体现技术积累，也离不开长期投入与多系统协作。",
+    "数智": "技术落地的价值不只在展示新工具，更在于能否进入真实场景并解决具体问题。",
+    "标准": "参与国际标准制定，是产业能力转化为规则影响力的表现，背后离不开持续技术投入。",
+    "文化": "传统文化进入校园，关键不只是活动形式，更在于能否形成持续理解与主动传承。",
+    "经济": "单个数据只能呈现趋势的一部分，观察经济仍需结合结构变化与民生感受。",
+    "生态": "生态治理从集中整治走向常态管理，说明公共议题既需要行动，也需要长期机制。",
+    "法治": "规则越清晰，公众越能理解权利与责任的边界，公共信任也越容易建立。",
+    "科技": "技术进展值得关注，但真正的进步还要看成果能否稳定应用并回应公共需求。",
+    "要闻": "这条新闻既呈现事实进展，也为讨论公共责任与长期影响提供了材料。",
 }
 
 
@@ -125,6 +137,7 @@ def to_brief(event: dict, category: str) -> dict:
         "category": category,
         "title": source.get("title") or event.get("title", ""),
         "summary": short_summary(event.get("summary", "")),
+        "comment": CATEGORY_COMMENTS.get(category, CATEGORY_COMMENTS["要闻"]),
         "source": source.get("publisher") or "公开来源",
         "url": source.get("url") or "",
         "published_at": source.get("published_at") or event.get("last_updated", ""),
@@ -186,7 +199,17 @@ def select_commentary(events: list[dict], previous: dict | None) -> dict:
     if not events:
         return previous or {}
 
-    event = events[0]
+    preferred = re.compile(r"教育|课堂|学生|校园|技术|人工智能|AI|阅读|文化|青年", re.IGNORECASE)
+    event = next(
+        (
+            candidate
+            for candidate in events
+            if preferred.search(
+                f"{candidate.get('title', '')}{candidate.get('summary', '')}"
+            )
+        ),
+        events[0],
+    )
     source = best_source(event)
     title = source.get("title") or event.get("title", "")
     summary = short_summary(event.get("summary", ""), 150)

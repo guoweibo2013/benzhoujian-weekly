@@ -459,12 +459,31 @@ main {
   color: var(--red);
 }
 
-.brief-card p {
-  margin: auto 0 0;
+.brief-summary {
+  margin: 0;
   color: var(--ink-soft);
   font-family: var(--serif);
   font-size: 14px;
   line-height: 1.9;
+}
+
+.brief-comment {
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.brief-comment > span {
+  color: var(--red);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.brief-comment p {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.85;
 }
 
 .brief-source {
