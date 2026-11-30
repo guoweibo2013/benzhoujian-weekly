@@ -12,10 +12,12 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BASE_DIR = Path(__file__).resolve().parent
+ISSUES_DIR = BASE_DIR / "issues"
 DEFAULT_NEWS_SCRIPT = (
     Path.home() / ".codex" / "skills" / "cn-news-pulse" / "scripts" / "news_pulse.py"
 )
@@ -148,6 +150,48 @@ def title_key(value: str) -> str:
     return re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", value or "")
 
 
+def is_used(title: str, urls: set[str], used_items: list[dict]) -> bool:
+    key = title_key(title)
+    for used in used_items:
+        if any(url and url in urls for url in used.get("urls", [])):
+            return True
+        used_key = used.get("key", "")
+        if key and used_key and SequenceMatcher(None, key, used_key).ratio() >= 0.86:
+            return True
+    return False
+
+
+def load_used_content(current_issue_id: str) -> tuple[list[dict], list[dict]]:
+    used_briefs: list[dict] = []
+    used_commentary: list[dict] = []
+    if not ISSUES_DIR.exists():
+        return used_briefs, used_commentary
+
+    for data_path in sorted(ISSUES_DIR.glob("*/data/latest.json")):
+        if data_path.parent.parent.name == current_issue_id:
+            continue
+        try:
+            issue = json.loads(data_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        for brief in issue.get("briefs", []):
+            used_briefs.append(
+                {
+                    "key": title_key(brief.get("title", "")),
+                    "urls": [brief.get("url", "")],
+                }
+            )
+        commentary = issue.get("commentary") or {}
+        if commentary:
+            used_commentary.append(
+                {
+                    "key": title_key(commentary.get("title", "")),
+                    "urls": [commentary.get("source_url", "")],
+                }
+            )
+    return used_briefs, used_commentary
+
+
 def load_active_pins() -> list[dict]:
     if not PINS_PATH.exists():
         return []
@@ -161,8 +205,14 @@ def load_active_pins() -> list[dict]:
     return active
 
 
-def select_briefs(events: list[dict], pins: list[dict]) -> list[dict]:
-    selected = list(pins)
+def select_briefs(
+    events: list[dict], pins: list[dict], used_items: list[dict]
+) -> list[dict]:
+    selected = [
+        pin
+        for pin in pins
+        if not is_used(pin.get("title", ""), {pin.get("url", "")}, used_items)
+    ]
     used = {title_key(item["title"]) for item in selected}
 
     candidates = [
@@ -179,6 +229,13 @@ def select_briefs(events: list[dict], pins: list[dict]) -> list[dict]:
             key = title_key(event.get("title", ""))
             if not key or key in used or not matcher.search(event.get("title", "")):
                 continue
+            source = best_source(event)
+            if is_used(
+                source.get("title") or event.get("title", ""),
+                {source.get("url", "")},
+                used_items,
+            ):
+                continue
             selected.append(to_brief(event, category))
             used.add(key)
             break
@@ -189,26 +246,42 @@ def select_briefs(events: list[dict], pins: list[dict]) -> list[dict]:
         key = title_key(event.get("title", ""))
         if not key or key in used:
             continue
+        source = best_source(event)
+        if is_used(
+            source.get("title") or event.get("title", ""),
+            {source.get("url", "")},
+            used_items,
+        ):
+            continue
         selected.append(to_brief(event, "要闻"))
         used.add(key)
 
     return selected[:6]
 
 
-def select_commentary(events: list[dict], previous: dict | None) -> dict:
-    if not events:
-        return previous or {}
+def select_commentary(events: list[dict], used_items: list[dict]) -> dict:
+    candidates = []
+    for event in events:
+        source = best_source(event)
+        if not is_used(
+            source.get("title") or event.get("title", ""),
+            {source.get("url", "")},
+            used_items,
+        ):
+            candidates.append(event)
+    if not candidates:
+        return {}
 
     preferred = re.compile(r"教育|课堂|学生|校园|技术|人工智能|AI|阅读|文化|青年", re.IGNORECASE)
     event = next(
         (
             candidate
-            for candidate in events
+            for candidate in candidates
             if preferred.search(
                 f"{candidate.get('title', '')}{candidate.get('summary', '')}"
             )
         ),
-        events[0],
+        candidates[0],
     )
     source = best_source(event)
     title = source.get("title") or event.get("title", "")
@@ -239,6 +312,35 @@ def select_commentary(events: list[dict], previous: dict | None) -> dict:
     }
 
 
+def build_prompts(commentary: dict, briefs: list[dict]) -> list[dict]:
+    featured = max(briefs, key=lambda item: item.get("published_at", ""))
+    return [
+        {
+            "type": "材料作文",
+            "layout": "material",
+            "heading": "阅读下面的材料，根据要求写作。",
+            "materials": [
+                f"本期时评《{commentary['title']}》提到：{commentary['summary']}",
+                "面对新的技术、制度与公共讨论，我们既要看到便利和进步，也要追问规则、责任与人的成长。",
+            ],
+            "task": "以上材料引发了你怎样的联想和思考？请写一篇文章。",
+            "rule": "要求：选准角度，确定立意，明确文体，自拟标题；不要套作，不得抄袭；不得泄露个人信息；不少于 800 字。",
+            "angles": commentary.get("angles", []),
+        },
+        {
+            "type": "新闻时评",
+            "layout": "task",
+            "heading": "阅读下面的新闻材料，根据要求写作。",
+            "materials": [
+                f"{featured['title']}。{featured['summary']}",
+            ],
+            "task": "请结合这则新闻，自选角度，写一篇不超过 800 字的时评，表达你对事件意义、公共责任或长期影响的理解。",
+            "rule": "要求：观点明确，事实与判断分开，论证合理；不要套作，不得抄袭；不得泄露个人信息。",
+            "angles": [featured["category"], "公共责任", "长期影响"],
+        },
+    ]
+
+
 def atomic_write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
@@ -264,6 +366,8 @@ def main() -> None:
         raise SystemExit(f"News source script not found: {args.news_script}")
 
     previous = {}
+    current_issue_id = datetime.now(TZ).date().isoformat()
+    current_issue_exists = (ISSUES_DIR / current_issue_id / "data" / "latest.json").exists()
     if JSON_PATH.exists():
         try:
             previous = json.loads(JSON_PATH.read_text(encoding="utf-8"))
@@ -277,14 +381,17 @@ def main() -> None:
             args.news_script, temp / "commentary.json", args.hours, "commentary"
         )
 
-    briefs = select_briefs(news.get("events", []), load_active_pins())
-    commentary_item = select_commentary(
-        commentary.get("events", []), previous.get("commentary")
+    used_briefs, used_commentary = load_used_content(current_issue_id)
+    briefs = select_briefs(
+        news.get("events", []),
+        load_active_pins(),
+        used_briefs,
     )
+    commentary_item = select_commentary(commentary.get("events", []), used_commentary)
 
-    if not briefs and previous.get("briefs"):
+    if not briefs and current_issue_exists and previous.get("briefs"):
         briefs = previous["briefs"]
-    if not commentary_item and previous.get("commentary"):
+    if not commentary_item and current_issue_exists and previous.get("commentary"):
         commentary_item = previous["commentary"]
     if not briefs or not commentary_item:
         raise SystemExit("Refresh produced no usable news; existing files were kept.")
@@ -293,6 +400,7 @@ def main() -> None:
         "generated_at": datetime.now(TZ).replace(microsecond=0).isoformat(),
         "commentary": commentary_item,
         "briefs": briefs,
+        "prompts": build_prompts(commentary_item, briefs),
     }
     serialized = json.dumps(payload, ensure_ascii=False, indent=2)
     atomic_write(JSON_PATH, serialized + "\n")

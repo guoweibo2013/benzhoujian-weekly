@@ -5,6 +5,7 @@
   const commentarySource = document.querySelector("#commentary-source");
   const commentaryAngles = document.querySelector("#commentary-angles");
   const newsGrid = document.querySelector("#brief-grid");
+  const promptGrid = document.querySelector("#prompt-grid");
   const newsUpdated = document.querySelector("#news-updated");
   const issueRange = document.querySelector("#issue-range");
   const refreshIntervalMs = 10 * 60 * 1000;
@@ -92,10 +93,35 @@
       .join("");
   }
 
+  function renderPrompts(prompts) {
+    if (!promptGrid || !Array.isArray(prompts) || !prompts.length) return;
+
+    promptGrid.innerHTML = prompts
+      .slice(0, 2)
+      .map(
+        (prompt) => `
+          <article class="prompt-card ${prompt.layout === "task" ? "prompt-proposition" : "prompt-material"}">
+            <span class="prompt-type">${escapeHTML(prompt.type)}</span>
+            <h3>${escapeHTML(prompt.heading)}</h3>
+            <div class="prompt-material-text">
+              ${(prompt.materials || []).map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join("")}
+            </div>
+            <p class="prompt-task">${escapeHTML(prompt.task)}</p>
+            <p class="prompt-rule">${escapeHTML(prompt.rule)}</p>
+            <div class="prompt-angles" aria-label="写作角度">
+              ${(prompt.angles || []).slice(0, 4).map((angle) => `<span>${escapeHTML(angle)}</span>`).join("")}
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
   function render(data) {
     if (!data) return;
     renderCommentary(data.commentary);
     renderBriefs(data.briefs);
+    renderPrompts(data.prompts);
     if (issueRange && data.generated_at) {
       const end = new Date(data.generated_at);
       const start = new Date(end.getTime() - 6 * 24 * 60 * 60 * 1000);
