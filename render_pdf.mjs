@@ -13,7 +13,7 @@ if (!latest) {
 }
 
 const issueDir = path.join(baseDir, "issues", latest.id);
-const htmlPath = path.join(issueDir, "index.html");
+const htmlPath = path.join(issueDir, "print.html");
 const pdfPath = path.join(issueDir, "benzhoujian.pdf");
 const latestPath = path.join(baseDir, "downloads", "latest.pdf");
 
