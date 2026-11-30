@@ -125,11 +125,62 @@ a:focus-visible {
 }
 
 .masthead time {
-  justify-self: end;
   color: var(--red);
   font-family: var(--serif);
   font-size: 14px;
   letter-spacing: 0.06em;
+}
+
+.masthead > time {
+  justify-self: end;
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 14px;
+}
+
+.pdf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 12px;
+  color: var(--paper-bright);
+  border: 1px solid var(--red);
+  border-radius: 3px;
+  background: var(--red);
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.archive-link {
+  color: var(--green);
+  font-size: 12px;
+  border-bottom: 1px solid rgba(45, 90, 79, 0.28);
+}
+
+.archive-link:hover {
+  color: var(--red);
+}
+
+.pdf-button:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+
+.pdf-button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 main {
@@ -582,6 +633,91 @@ main {
   font-size: 13px !important;
 }
 
+.archive-page {
+  padding-top: 72px;
+  padding-bottom: 80px;
+}
+
+.archive-intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 34px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-intro h1 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(42px, 7vw, 70px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+}
+
+.archive-intro a {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.archive-card {
+  display: flex;
+  min-height: 240px;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: rgba(251, 248, 241, 0.62);
+}
+
+.archive-card time {
+  color: var(--red);
+  font-family: var(--serif);
+  font-size: 13px;
+}
+
+.archive-card h2 {
+  margin: 20px 0 12px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.archive-card p {
+  margin: 0 0 22px;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.archive-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.archive-actions a {
+  padding: 8px 13px;
+  color: var(--green);
+  border: 1px solid rgba(45, 90, 79, 0.24);
+  font-size: 12px;
+}
+
+.archive-actions a:last-child {
+  color: var(--paper-bright);
+  border-color: var(--red);
+  background: var(--red);
+}
+
 @media (max-width: 960px) {
   .feature {
     grid-template-columns: minmax(0, 1fr) 280px;
@@ -737,6 +873,29 @@ main {
     font-size: 12px;
   }
 
+  .masthead-actions {
+    gap: 9px;
+  }
+
+  .pdf-button {
+    min-height: 33px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .archive-link {
+    font-size: 11px;
+  }
+
+  .archive-intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .archive-grid {
+    grid-template-columns: 1fr;
+  }
+
   main {
     padding-right: 18px;
     padding-left: 18px;
@@ -765,6 +924,83 @@ main {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 13mm 16mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: var(--paper);
+  }
+
+  body::before,
+  .pdf-button,
+  .archive-link,
+  .skip-link {
+    display: none !important;
+  }
+
+  .masthead {
+    min-height: 0;
+    padding: 0 0 14px;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .block {
+    padding-top: 34px;
+  }
+
+  .block + .block {
+    margin-top: 42px;
+  }
+
+  .block-heading {
+    margin-bottom: 22px;
+  }
+
+  .feature-copy,
+  .brief-card,
+  .prompt-card,
+  .analysis-grid {
+    box-shadow: none;
+  }
+
+  .brief-card,
+  .prompt-card,
+  .analysis-grid,
+  .judgment {
+    break-inside: avoid;
+  }
+
+  .brief-card:hover {
+    box-shadow: none;
+    transform: none;
+  }
+
+  .public-footer {
+    margin-top: 48px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  a {
+    text-decoration-color: var(--line-strong);
+  }
+
+  .archive-grid {
+    grid-template-columns: 1fr;
   }
 }
 

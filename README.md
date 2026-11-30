@@ -1,14 +1,17 @@
 # 本周见 · GitHub Pages 公开测试版
 
-页面已收敛为三个板块：
+页面包含三个板块：
 
 1. 时评
 2. 一周要闻快讯
 3. 作文题
 
+首页右上角的“下载 PDF”按钮下载最近一期，右上角“往期”入口保存每一期的页面快照和独立 PDF。
+
 ## GitHub Pages 更新方式
 
-GitHub Actions 每 15 分钟抓取一次公开新闻，成功更新后提交数据并重新部署 Pages。GitHub 的定时任务可能延迟，因此这是准实时更新。
+GitHub Actions 每两天抓取一轮公开新闻，生成一期快照、PDF 和往期目录，然后重新部署 Pages。
+每期 PDF 会永久保存在 `issues/YYYY-MM-DD/`，最新一期的快捷下载位于 `downloads/latest.pdf`。
 
 ## 本地预览
 
@@ -16,7 +19,7 @@ GitHub Actions 每 15 分钟抓取一次公开新闻，成功更新后提交数�
 python3 serve.py --port 8080
 ```
 
-访问 `http://localhost:8080`。本地服务启动时会抓取一次新闻，之后每 10 分钟更新。
+访问 `http://localhost:8080`。本地服务启动时会抓取一次新闻，之后每 10 分钟更新，适合预览。
 
 公开页面为静态文件，GitHub Pages 不会运行 Python 服务。
 
@@ -26,6 +29,15 @@ python3 serve.py --port 8080
 python3 refresh_news.py \
   --hours 72 \
   --news-script /path/to/cn-news-pulse/scripts/news_pulse.py
+```
+
+## 生成一期及 PDF
+
+```bash
+python3 publish_issue.py
+npm install
+npx playwright install chromium
+npm run render-pdf
 ```
 
 ## 发布

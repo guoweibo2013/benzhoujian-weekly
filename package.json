@@ -1,0 +1,12 @@
+{
+  "name": "benzhoujian-weekly",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "render-pdf": "node render_pdf.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

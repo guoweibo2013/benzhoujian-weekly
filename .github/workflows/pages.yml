@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 0 */2 * *"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install PDF renderer
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
       - name: Load existing domestic-news source
         run: git clone --depth 1 https://github.com/guoweibo2013/cn-news-page.git /tmp/cn-news-page
 
@@ -36,25 +47,32 @@ jobs:
         run: |
           python refresh_news.py \
             --hours 72 \
-            --news-script /tmp/cn-news-page/cn-news-pulse/scripts/news_pulse.py \
-            || echo "Refresh failed; deploying the last successful data."
+            --news-script /tmp/cn-news-page/cn-news-pulse/scripts/news_pulse.py
+
+      - name: Create issue snapshot and archive
+        run: python publish_issue.py
+
+      - name: Render issue PDF
+        run: npm run render-pdf
 
       - name: Save the latest successful data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json assets/live-data.js
+          git add data/latest.json assets/live-data.js issues downloads
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh weekly news"
+            git commit -m "chore: publish biweekly issue"
             git push
           fi
 
       - name: Stage public files
         run: |
-          mkdir -p _site/assets _site/data
+          mkdir -p _site/assets _site/data _site/downloads
           cp index.html about.html 404.html .nojekyll _site/
           cp assets/app.js assets/favicon.svg assets/live-data.js assets/styles.css _site/assets/
           cp data/latest.json _site/data/
+          cp downloads/latest.pdf _site/downloads/latest.pdf
+          cp -R issues _site/issues
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
