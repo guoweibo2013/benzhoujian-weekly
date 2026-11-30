@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Refresh the page's commentary and weekly-news data from public sources."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_NEWS_SCRIPT = (
+    Path.home() / ".codex" / "skills" / "cn-news-pulse" / "scripts" / "news_pulse.py"
+)
+PINS_PATH = BASE_DIR / "data" / "pins.json"
+JSON_PATH = BASE_DIR / "data" / "latest.json"
+JS_PATH = BASE_DIR / "assets" / "live-data.js"
+TZ = ZoneInfo("Asia/Shanghai")
+
+GROUP_RULES = [
+    ("航天", r"神舟|长征|航天|卫星|火箭|一箭|飞船"),
+    ("经济", r"PMI|制造业|消费|产业|统计|就业|投资"),
+    ("生态", r"河长|生态|环境|绿色|河湖|水利|垃圾|大气"),
+    ("科技", r"人工智能|AI|数智|科技|物联网|机器人|芯片"),
+    ("文化", r"非遗|文化|教育|校园|学校|阅读|展览|开幕"),
+    ("法治", r"法治|公安|网络|数据|个人信息|规则|标准"),
+]
+
+BLOCKED_TERMS = re.compile(
+    r"身亡|死亡|失联|事故|灾害|战争|冲突|涉嫌|获刑|双开|被查|性侵|暴力|"
+    r"通报|查处|处罚|脏乱|违规|举报|投诉|男童|女子|男子"
+)
+
+COMMENTARY_ANGLES = {
+    "tech_edu": ["技术与教育", "管理与信任", "指标与成长", "权责与边界"],
+    "economy": ["增长与质量", "效率与公平", "市场与规则", "短期与长期"],
+    "culture": ["传承与创新", "个体与公共", "形式与内涵", "守正与开放"],
+    "default": ["事实与观点", "问题与原因", "规则与责任", "价值与选择"],
+}
+
+
+def run_pulse(news_script: Path, output: Path, hours: int, category: str = "all") -> dict:
+    command = [
+        sys.executable,
+        str(news_script),
+        "--hours",
+        str(hours),
+        "--limit",
+        "100",
+        "--emit",
+        "json",
+        "--output",
+        str(output),
+        "--timeout",
+        "20",
+        "--no-hot",
+    ]
+    if category != "all":
+        command.extend(["--category", category])
+    subprocess.run(command, check=True)
+    return json.loads(output.read_text(encoding="utf-8"))
+
+
+def clean_text(value: str) -> str:
+    text = html.unescape(value or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"^(?:时评|评论|观点)\s*[｜|]\s*", "", text)
+    text = re.sub(
+        r"^(?:IT之家\s*\d{1,2}\s*月\s*\d{1,2}\s*日消息[，,]\s*)",
+        "",
+        text,
+    )
+    text = re.sub(
+        r"^(?:(?:中新网|中新社|新华社)[^。]{0,60}?电(?:\s*[（(][^）)]{0,80}[）)])?[，,]?\s*)",
+        "",
+        text,
+    )
+    return text.strip()
+
+
+def short_summary(value: str, limit: int = 170) -> str:
+    text = clean_text(value)
+    sentences = re.split(r"(?<=[。！？])", text)
+    result = ""
+    for sentence in sentences:
+        if result and len(result) + len(sentence) > limit:
+            break
+        result += sentence
+    if not result:
+        result = text[:limit]
+    return result.strip()
+
+
+def best_source(event: dict) -> dict:
+    sources = event.get("sources") or []
+    official = set(event.get("official_publishers") or [])
+    for source in sources:
+        if source.get("publisher") in official and source.get("url"):
+            return source
+    for source in sources:
+        if source.get("url"):
+            return source
+    for item in event.get("timeline") or []:
+        if item.get("url"):
+            return {
+                "publisher": item.get("publisher") or item.get("source") or "公开来源",
+                "title": item.get("title") or event.get("title", ""),
+                "url": item.get("url"),
+                "published_at": item.get("time") or event.get("last_updated", ""),
+            }
+    return {}
+
+
+def to_brief(event: dict, category: str) -> dict:
+    source = best_source(event)
+    return {
+        "category": category,
+        "title": source.get("title") or event.get("title", ""),
+        "summary": short_summary(event.get("summary", "")),
+        "source": source.get("publisher") or "公开来源",
+        "url": source.get("url") or "",
+        "published_at": source.get("published_at") or event.get("last_updated", ""),
+    }
+
+
+def title_key(value: str) -> str:
+    return re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", value or "")
+
+
+def load_active_pins() -> list[dict]:
+    if not PINS_PATH.exists():
+        return []
+    now = datetime.now(TZ)
+    pins = json.loads(PINS_PATH.read_text(encoding="utf-8"))
+    active = []
+    for pin in pins:
+        expires = datetime.fromisoformat(pin.get("expires_at", "1970-01-01T00:00:00+08:00"))
+        if expires > now:
+            active.append({key: value for key, value in pin.items() if key != "expires_at"})
+    return active
+
+
+def select_briefs(events: list[dict], pins: list[dict]) -> list[dict]:
+    selected = list(pins)
+    used = {title_key(item["title"]) for item in selected}
+
+    candidates = [
+        event
+        for event in events
+        if not BLOCKED_TERMS.search(event.get("title", ""))
+    ]
+
+    for category, pattern in GROUP_RULES:
+        if len(selected) >= 6:
+            break
+        matcher = re.compile(pattern, re.IGNORECASE)
+        for event in candidates:
+            key = title_key(event.get("title", ""))
+            if not key or key in used or not matcher.search(event.get("title", "")):
+                continue
+            selected.append(to_brief(event, category))
+            used.add(key)
+            break
+
+    for event in candidates:
+        if len(selected) >= 6:
+            break
+        key = title_key(event.get("title", ""))
+        if not key or key in used:
+            continue
+        selected.append(to_brief(event, "要闻"))
+        used.add(key)
+
+    return selected[:6]
+
+
+def select_commentary(events: list[dict], previous: dict | None) -> dict:
+    if not events:
+        return previous or {}
+
+    event = events[0]
+    source = best_source(event)
+    title = source.get("title") or event.get("title", "")
+    summary = short_summary(event.get("summary", ""), 150)
+    text = f"{title}{summary}"
+
+    if re.search(r"教育|课堂|学生|校园|人工智能|AI|技术", text, re.IGNORECASE):
+        scope = "tech_edu"
+        topic = "最新时评 · 技术与教育"
+    elif re.search(r"经济|产业|市场|消费|就业", text):
+        scope = "economy"
+        topic = "最新时评 · 经济与民生"
+    elif re.search(r"文化|非遗|传统|阅读", text):
+        scope = "culture"
+        topic = "最新时评 · 文化与传承"
+    else:
+        scope = "default"
+        topic = "最新时评"
+
+    return {
+        "topic": topic,
+        "title": title,
+        "summary": summary,
+        "source_name": source.get("publisher") or event.get("publishers", ["公开来源"])[0],
+        "source_url": source.get("url") or "",
+        "published_at": source.get("published_at") or event.get("last_updated", ""),
+        "angles": COMMENTARY_ANGLES[scope],
+    }
+
+
+def atomic_write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", dir=path.parent, delete=False
+    ) as handle:
+        handle.write(content)
+        temp_name = handle.name
+    os.replace(temp_name, path)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--news-script",
+        type=Path,
+        default=DEFAULT_NEWS_SCRIPT,
+        help="Path to the existing cn-news-pulse news_pulse.py script.",
+    )
+    parser.add_argument("--hours", type=int, default=72)
+    args = parser.parse_args()
+
+    if not args.news_script.exists():
+        raise SystemExit(f"News source script not found: {args.news_script}")
+
+    previous = {}
+    if JSON_PATH.exists():
+        try:
+            previous = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous = {}
+
+    with tempfile.TemporaryDirectory(prefix="benzhoujian-news-") as temp_dir:
+        temp = Path(temp_dir)
+        news = run_pulse(args.news_script, temp / "news.json", args.hours)
+        commentary = run_pulse(
+            args.news_script, temp / "commentary.json", args.hours, "commentary"
+        )
+
+    briefs = select_briefs(news.get("events", []), load_active_pins())
+    commentary_item = select_commentary(
+        commentary.get("events", []), previous.get("commentary")
+    )
+
+    if not briefs and previous.get("briefs"):
+        briefs = previous["briefs"]
+    if not commentary_item and previous.get("commentary"):
+        commentary_item = previous["commentary"]
+    if not briefs or not commentary_item:
+        raise SystemExit("Refresh produced no usable news; existing files were kept.")
+
+    payload = {
+        "generated_at": datetime.now(TZ).replace(microsecond=0).isoformat(),
+        "commentary": commentary_item,
+        "briefs": briefs,
+    }
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+    atomic_write(JSON_PATH, serialized + "\n")
+    atomic_write(
+        JS_PATH,
+        f"window.__BENZHOUJIAN_LIVE__ = {serialized};\n",
+    )
+    print(f"Updated {JSON_PATH}")
+    print(f"Updated {JS_PATH}")
+    print(f"Briefs: {len(briefs)} | Commentary: {commentary_item['title']}")
+
+
+if __name__ == "__main__":
+    main()

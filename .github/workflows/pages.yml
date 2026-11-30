@@ -1,0 +1,73 @@
+name: Update news and deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Load existing domestic-news source
+        run: git clone --depth 1 https://github.com/guoweibo2013/cn-news-page.git /tmp/cn-news-page
+
+      - name: Refresh current events
+        run: |
+          python refresh_news.py \
+            --hours 72 \
+            --news-script /tmp/cn-news-page/cn-news-pulse/scripts/news_pulse.py \
+            || echo "Refresh failed; deploying the last successful data."
+
+      - name: Save the latest successful data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json assets/live-data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh weekly news"
+            git push
+          fi
+
+      - name: Stage public files
+        run: |
+          mkdir -p _site/assets _site/data
+          cp index.html about.html 404.html .nojekyll _site/
+          cp assets/app.js assets/favicon.svg assets/live-data.js assets/styles.css _site/assets/
+          cp data/latest.json _site/data/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
