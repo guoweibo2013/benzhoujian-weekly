@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>本周见 · 2026年12月03日</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #1f2926; }
+    body {
+      font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 12mm 7mm;
+      overflow: hidden;
+      page-break-after: always;
+      background: #f5f0e6;
+    }
+    .page:last-child { page-break-after: auto; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 10mm;
+      margin-bottom: 3mm;
+      padding-bottom: 3mm;
+      border-bottom: .4mm solid #cfc4b2;
+    }
+    .brand { display: flex; align-items: center; gap: 2.5mm; }
+    .seal {
+      display: grid;
+      width: 8mm;
+      height: 8mm;
+      place-items: center;
+      color: #fff9ef;
+      background: #b14830;
+      font-size: 4.8mm;
+      line-height: 1;
+    }
+    .brand strong { font-size: 5.2mm; letter-spacing: .5mm; }
+    .date { color: #8d3c29; font-size: 3.2mm; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+      margin-bottom: 3.5mm;
+    }
+    .section-title b {
+      color: #b14830;
+      font: 700 3mm sans-serif;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 9mm;
+      font-weight: 500;
+      letter-spacing: -.4mm;
+    }
+    .lead {
+      display: grid;
+      grid-template-columns: 1fr 54mm;
+      gap: 5mm;
+      margin-bottom: 5mm;
+      break-inside: avoid;
+    }
+    .lead-main {
+      padding: 6mm;
+      background: #fffaf1;
+      border-left: 1mm solid #b14830;
+    }
+    .kicker { margin: 0 0 2mm; color: #b14830; font-size: 2.8mm; }
+    .lead h1 {
+      margin: 0 0 3mm;
+      font-size: 10.5mm;
+      font-weight: 600;
+      line-height: 1.32;
+    }
+    .lead-summary { margin: 0; font-size: 3.5mm; line-height: 1.7; }
+    .angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: 3.5mm;
+    }
+    .angles span {
+      padding: 1.3mm 2.3mm;
+      border: .2mm solid #b7c9c1;
+      border-radius: 10mm;
+      color: #2d5a4f;
+      font-size: 2.5mm;
+    }
+    .reading-guide {
+      padding: 6mm;
+      color: #fff8ed;
+      background: #2d5a4f;
+      font-size: 3.2mm;
+      line-height: 1.72;
+    }
+    .reading-guide b {
+      display: block;
+      margin-bottom: 3mm;
+      color: #bcd0c8;
+      font-size: 2.7mm;
+      letter-spacing: .5mm;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+    .brief-card {
+      height: 46mm;
+      padding: 3mm;
+      overflow: hidden;
+      background: #fffaf1;
+      border: .25mm solid #d5cab8;
+    }
+    .brief-category {
+      display: inline-block;
+      margin-bottom: 1.5mm;
+      padding: .7mm 2mm;
+      color: #2d5a4f;
+      border: .2mm solid #b7c9c1;
+      border-radius: 5mm;
+      font: 2.4mm sans-serif;
+    }
+    .brief-card h3 {
+      display: -webkit-box;
+      margin: 0 0 1.4mm;
+      overflow: hidden;
+      font-size: 3.9mm;
+      line-height: 1.35;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .brief-card .summary,
+    .brief-card .comment {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      font-size: 2.35mm;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+    }
+    .brief-card .summary { -webkit-line-clamp: 3; }
+    .brief-card .comment { margin-top: 1.2mm; -webkit-line-clamp: 2; }
+    .brief-card .comment b {
+      margin-right: 1.5mm;
+      color: #b14830;
+      font-weight: 500;
+    }
+    .meta {
+      margin-top: 1mm;
+      color: #767970;
+      font: 2.1mm sans-serif;
+    }
+    .page-footer {
+      margin-top: 3mm;
+      color: #777a72;
+      font: 2.2mm sans-serif;
+      text-align: right;
+    }
+    .prompt-stack { display: grid; gap: 8mm; }
+    .prompt-card {
+      padding: 9mm;
+      background: #fffaf1;
+      border: .25mm solid #beb3a1;
+      break-inside: avoid;
+    }
+    .prompt-type {
+      display: inline-block;
+      padding: 1.2mm 2.5mm;
+      color: #fffaf1;
+      background: #2d5a4f;
+      font: 2.7mm sans-serif;
+    }
+    .prompt-card h3 {
+      margin: 4mm 0 3mm;
+      font-size: 6mm;
+      line-height: 1.4;
+    }
+    .prompt-card h3 + .prompt-materials p:first-child { margin-top: 0; }
+    .prompt-materials {
+      padding-left: 4mm;
+      border-left: .6mm solid #b14830;
+    }
+    .prompt-materials p {
+      display: -webkit-box;
+      margin: 0 0 2mm;
+      overflow: hidden;
+      font-size: 3.6mm;
+      line-height: 1.7;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 6;
+    }
+    .prompt-task {
+      margin: 3.5mm 0 0;
+      font-size: 3.6mm;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .prompt-rule {
+      margin: 2mm 0 0;
+      color: #6f736d;
+      font: 2.9mm/1.6 sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月03日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>01</b><h2>时评</h2></div>
+    <section class="lead">
+      <div class="lead-main">
+        <p class="kicker">最新时评</p>
+        <h1>一座城何以成为“人生主场”</h1>
+        <p class="lead-summary">一项近期调查显示，约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外。北京修建回龙观至上地的自行车专用路，沿途四季有景，年轻人上下班的路，也是一段穿越“城市森林”的旅程。</p>
+        <div class="angles">
+          <span>事实与观点</span><span>问题与原因</span><span>规则与责任</span><span>价值与选择</span>
+        </div>
+      </div>
+      <div class="reading-guide">
+        <b>阅读抓手</b>
+        先分清可核对的事实、作者的主张与建议，再判断建议是否回应了真实问题，又限制了谁的权利。
+      </div>
+    </section>
+    <div class="section-title"><b>02</b><h2>一周要闻快讯</h2></div>
+    <div class="news-grid">
+            <article class="brief-card">
+              <div class="brief-category">经济</div>
+              <h3>中消协等发布消费提示 上门维修应明码标价</h3>
+              <p class="summary">本报北京12月2日电 (记者齐志明)上门维修涵盖家电家具、管道疏通、防水补漏等服务品类，由于服务在消费者家中完成，存在事前难以比价、过程难以留证、事后难以追责的特点。近年来，上门维修领域消费纠纷呈上升趋势，“只报单价不报总价”“低价引流后按量加价”等不规范经营行为问题突出。</p>
+              <p class="comment"><b>短评</b>单个数据只能呈现趋势的一部分，观察经济仍需结合结构变化与民生感受。</p>
+              <div class="meta">中国新闻网 · 12-03 09:37</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">生态</div>
+              <h3>北京力争到2030年绿色低碳产业总规模达到万亿级</h3>
+              <p class="summary">根据2日发布的《北京市绿色低碳产业发展实施方案(2026—2030年)》(下称方案)，北京将大力发展绿色低碳产业，力争到2030年，新培育300家专精特新企业，做强智能电网、节能和综合能源服务2个千亿级产业集群，培育打造风光发电、新型储能2个千亿级产业集群，绿色低碳产业总规模达到万亿级。</p>
+              <p class="comment"><b>短评</b>生态治理从集中整治走向常态管理，说明公共议题既需要行动，也需要长期机制。</p>
+              <div class="meta">中国新闻网 · 12-02 21:04</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">科技</div>
+              <h3>韩国政府宣称自研 AI 达海外付费服务九成性能，实测却与前言模型最高差 58 分</h3>
+              <p class="summary">据韩媒 The Elec 今天（3 日）上午报道，韩国政府曾宣称，定于 12 月 15 日推出的公共 AI 服务“AI for Everyone”，性能已达到 海外付费 AI 服务的 90% 。不过，全球独立评测给出的结果却显示，参与该项目的韩国企业自主研发的专有 AI 模型，与海外领先产品相比 仍有明显差距 。</p>
+              <p class="comment"><b>短评</b>技术进展值得关注，但真正的进步还要看成果能否稳定应用并回应公共需求。</p>
+              <div class="meta">IT之家 · 12-03 09:39</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">文化</div>
+              <h3>西藏山南市第46届雅砻物交会开幕：签约助农供应链项目 免费寄送区外服务暖心</h3>
+              <p class="summary">12月1日，山南市第46届雅砻物资交流会暨民族特色产品展销会在西藏自治区山南市乃东区鲁琼物交会市场开幕。本届物交会以“聚雅砻商脉，汇八方精品”为主题，将持续至12月7日，旨在畅通商贸流通渠道、激发市场活力、促进农牧民增收。</p>
+              <p class="comment"><b>短评</b>传统文化进入校园，关键不只是活动形式，更在于能否形成持续理解与主动传承。</p>
+              <div class="meta">中国新闻网 · 12-03 09:41</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">法治</div>
+              <h3>卢伟冰宣布小米 18 标准版本月发布，影像实力“全面 Pro”</h3>
+              <p class="summary">小米集团合伙人兼总裁、手机部总裁、小米品牌总经理卢伟冰今天（3 日）上午宣布，全新小米 18，本月即将发布！ 卢伟冰进一步透露，小米 18 标准版机型“影像实力全面 Pro”，敬请期待。 据IT之家了解，小米官方已于 11 月 28 日在各平台开启了小米 18 标准版的预约活动，但未透露任何配置信息。</p>
+              <p class="comment"><b>短评</b>规则越清晰，公众越能理解权利与责任的边界，公共信任也越容易建立。</p>
+              <div class="meta">IT之家 · 12-03 09:04</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">要闻</div>
+              <h3>我国成功发射迪迩六号、迪迩十一号空间试验器组合体</h3>
+              <p class="summary">记者从中国商业航天公司紫微科技获悉，北京时间12月2日19时56分，中国在酒泉卫星发射中心使用快舟十一号遥十运载火箭，成功将迪迩六号、迪迩十一号空间试验器组合体发射升空，组合体顺利进入预定轨道，发射任务取得圆满成功。</p>
+              <p class="comment"><b>短评</b>这条新闻既呈现事实进展，也为讨论公共责任与长期影响提供了材料。</p>
+              <div class="meta">新华网 · 12-02 21:26</div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 内容自动聚合，仅供作文学习参考 · 第 1 页</div>
+  </section>
+
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月03日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>03</b><h2>作文题</h2></div>
+    <div class="prompt-stack">
+            <article class="prompt-card">
+              <div class="prompt-type">材料作文</div>
+              <h3>阅读下面的材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>本期时评《一座城何以成为“人生主场”》提到：一项近期调查显示，约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外。北京修建回龙观至上地的自行车专用路，沿途四季有景，年轻人上下班的路，也是一段穿越“城市森林”的旅程。</p><p>面对新的技术、制度与公共讨论，我们既要看到便利和进步，也要追问规则、责任与人的成长。</p></div>
+              <p class="prompt-task">以上材料引发了你怎样的联想和思考？请写一篇文章。</p>
+              <p class="prompt-rule">要求：选准角度，确定立意，明确文体，自拟标题；不要套作，不得抄袭；不得泄露个人信息；不少于 800 字。</p>
+              <div class="angles"><span>事实与观点</span><span>问题与原因</span><span>规则与责任</span><span>价值与选择</span></div>
+            </article>
+            
+            <article class="prompt-card">
+              <div class="prompt-type">新闻时评</div>
+              <h3>阅读下面的新闻材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>西藏山南市第46届雅砻物交会开幕：签约助农供应链项目 免费寄送区外服务暖心。12月1日，山南市第46届雅砻物资交流会暨民族特色产品展销会在西藏自治区山南市乃东区鲁琼物交会市场开幕。本届物交会以“聚雅砻商脉，汇八方精品”为主题，将持续至12月7日，旨在畅通商贸流通渠道、激发市场活力、促进农牧民增收。</p></div>
+              <p class="prompt-task">请结合这则新闻，自选角度，写一篇不超过 800 字的时评，表达你对事件意义、公共责任或长期影响的理解。</p>
+              <p class="prompt-rule">要求：观点明确，事实与判断分开，论证合理；不要套作，不得抄袭；不得泄露个人信息。</p>
+              <div class="angles"><span>文化</span><span>公共责任</span><span>长期影响</span></div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 时评、新闻摘要与作文题见站内对应原文 · 第 2 页</div>
+  </section>
+</body>
+</html>
