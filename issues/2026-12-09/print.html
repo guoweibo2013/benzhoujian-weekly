@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>本周见 · 2026年12月09日</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #1f2926; }
+    body {
+      font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 12mm 7mm;
+      overflow: hidden;
+      page-break-after: always;
+      background: #f5f0e6;
+    }
+    .page:last-child { page-break-after: auto; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 10mm;
+      margin-bottom: 3mm;
+      padding-bottom: 3mm;
+      border-bottom: .4mm solid #cfc4b2;
+    }
+    .brand { display: flex; align-items: center; gap: 2.5mm; }
+    .seal {
+      display: grid;
+      width: 8mm;
+      height: 8mm;
+      place-items: center;
+      color: #fff9ef;
+      background: #b14830;
+      font-size: 4.8mm;
+      line-height: 1;
+    }
+    .brand strong { font-size: 5.2mm; letter-spacing: .5mm; }
+    .date { color: #8d3c29; font-size: 3.2mm; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+      margin-bottom: 3.5mm;
+    }
+    .section-title b {
+      color: #b14830;
+      font: 700 3mm sans-serif;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 9mm;
+      font-weight: 500;
+      letter-spacing: -.4mm;
+    }
+    .lead {
+      display: grid;
+      grid-template-columns: 1fr 54mm;
+      gap: 5mm;
+      margin-bottom: 5mm;
+      break-inside: avoid;
+    }
+    .lead-main {
+      padding: 6mm;
+      background: #fffaf1;
+      border-left: 1mm solid #b14830;
+    }
+    .kicker { margin: 0 0 2mm; color: #b14830; font-size: 2.8mm; }
+    .lead h1 {
+      margin: 0 0 3mm;
+      font-size: 10.5mm;
+      font-weight: 600;
+      line-height: 1.32;
+    }
+    .lead-summary { margin: 0; font-size: 3.5mm; line-height: 1.7; }
+    .angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: 3.5mm;
+    }
+    .angles span {
+      padding: 1.3mm 2.3mm;
+      border: .2mm solid #b7c9c1;
+      border-radius: 10mm;
+      color: #2d5a4f;
+      font-size: 2.5mm;
+    }
+    .reading-guide {
+      padding: 6mm;
+      color: #fff8ed;
+      background: #2d5a4f;
+      font-size: 3.2mm;
+      line-height: 1.72;
+    }
+    .reading-guide b {
+      display: block;
+      margin-bottom: 3mm;
+      color: #bcd0c8;
+      font-size: 2.7mm;
+      letter-spacing: .5mm;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+    .brief-card {
+      height: 46mm;
+      padding: 3mm;
+      overflow: hidden;
+      background: #fffaf1;
+      border: .25mm solid #d5cab8;
+    }
+    .brief-category {
+      display: inline-block;
+      margin-bottom: 1.5mm;
+      padding: .7mm 2mm;
+      color: #2d5a4f;
+      border: .2mm solid #b7c9c1;
+      border-radius: 5mm;
+      font: 2.4mm sans-serif;
+    }
+    .brief-card h3 {
+      display: -webkit-box;
+      margin: 0 0 1.4mm;
+      overflow: hidden;
+      font-size: 3.9mm;
+      line-height: 1.35;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .brief-card .summary,
+    .brief-card .comment {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      font-size: 2.35mm;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+    }
+    .brief-card .summary { -webkit-line-clamp: 3; }
+    .brief-card .comment { margin-top: 1.2mm; -webkit-line-clamp: 2; }
+    .brief-card .comment b {
+      margin-right: 1.5mm;
+      color: #b14830;
+      font-weight: 500;
+    }
+    .meta {
+      margin-top: 1mm;
+      color: #767970;
+      font: 2.1mm sans-serif;
+    }
+    .page-footer {
+      margin-top: 3mm;
+      color: #777a72;
+      font: 2.2mm sans-serif;
+      text-align: right;
+    }
+    .prompt-stack { display: grid; gap: 8mm; }
+    .prompt-card {
+      padding: 9mm;
+      background: #fffaf1;
+      border: .25mm solid #beb3a1;
+      break-inside: avoid;
+    }
+    .prompt-type {
+      display: inline-block;
+      padding: 1.2mm 2.5mm;
+      color: #fffaf1;
+      background: #2d5a4f;
+      font: 2.7mm sans-serif;
+    }
+    .prompt-card h3 {
+      margin: 4mm 0 3mm;
+      font-size: 6mm;
+      line-height: 1.4;
+    }
+    .prompt-card h3 + .prompt-materials p:first-child { margin-top: 0; }
+    .prompt-materials {
+      padding-left: 4mm;
+      border-left: .6mm solid #b14830;
+    }
+    .prompt-materials p {
+      display: -webkit-box;
+      margin: 0 0 2mm;
+      overflow: hidden;
+      font-size: 3.6mm;
+      line-height: 1.7;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 6;
+    }
+    .prompt-task {
+      margin: 3.5mm 0 0;
+      font-size: 3.6mm;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .prompt-rule {
+      margin: 2mm 0 0;
+      color: #6f736d;
+      font: 2.9mm/1.6 sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月09日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>01</b><h2>时评</h2></div>
+    <section class="lead">
+      <div class="lead-main">
+        <p class="kicker">最新时评 · 技术与教育</p>
+        <h1>以科技创新拓展新质生产力发展广阔空间</h1>
+        <p class="lead-summary">关键核心技术是实现高水平科技自立自强、发展新质生产力的坚实基础。习近平总书记指出：“关键核心技术是国之重器，对推动我国经济高质量发展、保障国家安全都具有十分重要的意义，必须切实提高我国关键核心技术</p>
+        <div class="angles">
+          <span>技术与教育</span><span>管理与信任</span><span>指标与成长</span><span>权责与边界</span>
+        </div>
+      </div>
+      <div class="reading-guide">
+        <b>阅读抓手</b>
+        先分清可核对的事实、作者的主张与建议，再判断建议是否回应了真实问题，又限制了谁的权利。
+      </div>
+    </section>
+    <div class="section-title"><b>02</b><h2>一周要闻快讯</h2></div>
+    <div class="news-grid">
+            <article class="brief-card">
+              <div class="brief-category">经济</div>
+              <h3>消费品国家标准升级工作方案发布 如何筑牢质量安全防线？</h3>
+              <p class="summary">近年来，居民消费持续升级，大家选购商品越来越看重品质、智能、绿色、个性化。各类新产品、新业态、新场景不断出现，消费理念与生活方式持续迭代，对标准的供给也提出了更高和更迫切的新要求。可以说，标准就是质量的底色，有什么样的标准就支撑起什么样的产品质量。</p>
+              <p class="comment"><b>短评</b>单个数据只能呈现趋势的一部分，观察经济仍需结合结构变化与民生感受。</p>
+              <div class="meta">中国新闻网 · 12-09 08:52</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">生态</div>
+              <h3>Noctalia 桌面生态关键拼图：自研 Wayland 合成器 Umbriel 1.0 发布</h3>
+              <p class="summary">科技媒体 Linuxiac 昨日（12 月 8 日）发布博文， 报道称 Noctalia 团队发布了自研 Wayland 合成器 Umbriel 1.0，这是该项目的首个稳定版本。 Noctalia 团队进一步扩展桌面生态，团队近期密集推出 Luciole 1.0 文件管理器 和 Noctalia 5.7 桌面 shell。</p>
+              <p class="comment"><b>短评</b>生态治理从集中整治走向常态管理，说明公共议题既需要行动，也需要长期机制。</p>
+              <div class="meta">IT之家 · 12-09 08:13</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">科技</div>
+              <h3>AI时代，人的不可替代性是什么</h3>
+              <p class="summary">近日，在媒体发布的“2026年十大流行语”中，“词元”榜上有名。一个专业术语跻身年度流行语，足以说明AI早已走出实验室、跳出技术圈，进入餐桌闲谈、工位热议和会场研讨，成为全民公共话题。“词元”所标记的，不只是一项技术走向大众化，更是AI渗入日常语言、嵌入生活经验的清晰轨迹。</p>
+              <p class="comment"><b>短评</b>技术进展值得关注，但真正的进步还要看成果能否稳定应用并回应公共需求。</p>
+              <div class="meta">中国新闻网 · 12-09 07:42</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">文化</div>
+              <h3>习近平出席中国文联十二大、中国作协十一大开幕式并发表重要讲话</h3>
+              <p class="summary">中国文学艺术界联合会第十二次全国代表大会、中国作家协会第十一次全国代表大会8日上午在北京人民大会堂开幕。</p>
+              <p class="comment"><b>短评</b>传统文化进入校园，关键不只是活动形式，更在于能否形成持续理解与主动传承。</p>
+              <div class="meta">新华网 · 12-08 20:04</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">法治</div>
+              <h3>哈萨克斯坦批准《联合国打击网络犯罪公约》</h3>
+              <p class="summary">哈萨克斯坦总统托卡耶夫8日签署关于批准《联合国打击网络犯罪公约》的法律。哈萨克斯坦内务部当天表示，批准公约将增强哈打击网络诈骗的能力。</p>
+              <p class="comment"><b>短评</b>规则越清晰，公众越能理解权利与责任的边界，公共信任也越容易建立。</p>
+              <div class="meta">中国新闻网 · 12-09 05:53</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">要闻</div>
+              <h3>李强同波兰总理图斯克会谈</h3>
+              <p class="summary">12月8日下午，国务院总理李强在北京人民大会堂同来华进行正式访问的波兰总理图斯克举行会谈。新华社记者 黄敬文 摄 新华社北京12月8日电(记者伍岳)12月8日下午，国务院总理李强在北京人民大会堂同来华进行正式访问的波兰总理图斯克举行会谈。</p>
+              <p class="comment"><b>短评</b>这条新闻既呈现事实进展，也为讨论公共责任与长期影响提供了材料。</p>
+              <div class="meta">中国政府网 · 12-08 23:15</div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 内容自动聚合，仅供作文学习参考 · 第 1 页</div>
+  </section>
+
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月09日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>03</b><h2>作文题</h2></div>
+    <div class="prompt-stack">
+            <article class="prompt-card">
+              <div class="prompt-type">材料作文</div>
+              <h3>阅读下面的材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>本期时评《以科技创新拓展新质生产力发展广阔空间》提到：关键核心技术是实现高水平科技自立自强、发展新质生产力的坚实基础。习近平总书记指出：“关键核心技术是国之重器，对推动我国经济高质量发展、保障国家安全都具有十分重要的意义，必须切实提高我国关键核心技术</p><p>面对新的技术、制度与公共讨论，我们既要看到便利和进步，也要追问规则、责任与人的成长。</p></div>
+              <p class="prompt-task">以上材料引发了你怎样的联想和思考？请写一篇文章。</p>
+              <p class="prompt-rule">要求：选准角度，确定立意，明确文体，自拟标题；不要套作，不得抄袭；不得泄露个人信息；不少于 800 字。</p>
+              <div class="angles"><span>技术与教育</span><span>管理与信任</span><span>指标与成长</span><span>权责与边界</span></div>
+            </article>
+            
+            <article class="prompt-card">
+              <div class="prompt-type">新闻时评</div>
+              <h3>阅读下面的新闻材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>消费品国家标准升级工作方案发布 如何筑牢质量安全防线？。近年来，居民消费持续升级，大家选购商品越来越看重品质、智能、绿色、个性化。各类新产品、新业态、新场景不断出现，消费理念与生活方式持续迭代，对标准的供给也提出了更高和更迫切的新要求。可以说，标准就是质量的底色，有什么样的标准就支撑起什么样的产品质量。</p></div>
+              <p class="prompt-task">请结合这则新闻，自选角度，写一篇不超过 800 字的时评，表达你对事件意义、公共责任或长期影响的理解。</p>
+              <p class="prompt-rule">要求：观点明确，事实与判断分开，论证合理；不要套作，不得抄袭；不得泄露个人信息。</p>
+              <div class="angles"><span>经济</span><span>公共责任</span><span>长期影响</span></div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 时评、新闻摘要与作文题见站内对应原文 · 第 2 页</div>
+  </section>
+</body>
+</html>
