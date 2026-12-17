@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>本周见 · 2026年12月17日</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #1f2926; }
+    body {
+      font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 12mm 7mm;
+      overflow: hidden;
+      page-break-after: always;
+      background: #f5f0e6;
+    }
+    .page:last-child { page-break-after: auto; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 10mm;
+      margin-bottom: 3mm;
+      padding-bottom: 3mm;
+      border-bottom: .4mm solid #cfc4b2;
+    }
+    .brand { display: flex; align-items: center; gap: 2.5mm; }
+    .seal {
+      display: grid;
+      width: 8mm;
+      height: 8mm;
+      place-items: center;
+      color: #fff9ef;
+      background: #b14830;
+      font-size: 4.8mm;
+      line-height: 1;
+    }
+    .brand strong { font-size: 5.2mm; letter-spacing: .5mm; }
+    .date { color: #8d3c29; font-size: 3.2mm; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+      margin-bottom: 3.5mm;
+    }
+    .section-title b {
+      color: #b14830;
+      font: 700 3mm sans-serif;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 9mm;
+      font-weight: 500;
+      letter-spacing: -.4mm;
+    }
+    .lead {
+      display: grid;
+      grid-template-columns: 1fr 54mm;
+      gap: 5mm;
+      margin-bottom: 5mm;
+      break-inside: avoid;
+    }
+    .lead-main {
+      padding: 6mm;
+      background: #fffaf1;
+      border-left: 1mm solid #b14830;
+    }
+    .kicker { margin: 0 0 2mm; color: #b14830; font-size: 2.8mm; }
+    .lead h1 {
+      margin: 0 0 3mm;
+      font-size: 10.5mm;
+      font-weight: 600;
+      line-height: 1.32;
+    }
+    .lead-summary { margin: 0; font-size: 3.5mm; line-height: 1.7; }
+    .angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: 3.5mm;
+    }
+    .angles span {
+      padding: 1.3mm 2.3mm;
+      border: .2mm solid #b7c9c1;
+      border-radius: 10mm;
+      color: #2d5a4f;
+      font-size: 2.5mm;
+    }
+    .reading-guide {
+      padding: 6mm;
+      color: #fff8ed;
+      background: #2d5a4f;
+      font-size: 3.2mm;
+      line-height: 1.72;
+    }
+    .reading-guide b {
+      display: block;
+      margin-bottom: 3mm;
+      color: #bcd0c8;
+      font-size: 2.7mm;
+      letter-spacing: .5mm;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+    .brief-card {
+      height: 46mm;
+      padding: 3mm;
+      overflow: hidden;
+      background: #fffaf1;
+      border: .25mm solid #d5cab8;
+    }
+    .brief-category {
+      display: inline-block;
+      margin-bottom: 1.5mm;
+      padding: .7mm 2mm;
+      color: #2d5a4f;
+      border: .2mm solid #b7c9c1;
+      border-radius: 5mm;
+      font: 2.4mm sans-serif;
+    }
+    .brief-card h3 {
+      display: -webkit-box;
+      margin: 0 0 1.4mm;
+      overflow: hidden;
+      font-size: 3.9mm;
+      line-height: 1.35;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .brief-card .summary,
+    .brief-card .comment {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      font-size: 2.35mm;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+    }
+    .brief-card .summary { -webkit-line-clamp: 3; }
+    .brief-card .comment { margin-top: 1.2mm; -webkit-line-clamp: 2; }
+    .brief-card .comment b {
+      margin-right: 1.5mm;
+      color: #b14830;
+      font-weight: 500;
+    }
+    .meta {
+      margin-top: 1mm;
+      color: #767970;
+      font: 2.1mm sans-serif;
+    }
+    .page-footer {
+      margin-top: 3mm;
+      color: #777a72;
+      font: 2.2mm sans-serif;
+      text-align: right;
+    }
+    .prompt-stack { display: grid; gap: 8mm; }
+    .prompt-card {
+      padding: 9mm;
+      background: #fffaf1;
+      border: .25mm solid #beb3a1;
+      break-inside: avoid;
+    }
+    .prompt-type {
+      display: inline-block;
+      padding: 1.2mm 2.5mm;
+      color: #fffaf1;
+      background: #2d5a4f;
+      font: 2.7mm sans-serif;
+    }
+    .prompt-card h3 {
+      margin: 4mm 0 3mm;
+      font-size: 6mm;
+      line-height: 1.4;
+    }
+    .prompt-card h3 + .prompt-materials p:first-child { margin-top: 0; }
+    .prompt-materials {
+      padding-left: 4mm;
+      border-left: .6mm solid #b14830;
+    }
+    .prompt-materials p {
+      display: -webkit-box;
+      margin: 0 0 2mm;
+      overflow: hidden;
+      font-size: 3.6mm;
+      line-height: 1.7;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 6;
+    }
+    .prompt-task {
+      margin: 3.5mm 0 0;
+      font-size: 3.6mm;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .prompt-rule {
+      margin: 2mm 0 0;
+      color: #6f736d;
+      font: 2.9mm/1.6 sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月17日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>01</b><h2>时评</h2></div>
+    <section class="lead">
+      <div class="lead-main">
+        <p class="kicker">最新时评 · 技术与教育</p>
+        <h1>就业指导功在平时</h1>
+        <p class="lead-summary">前不久，教育部印发通知，对2027届全国普通高校毕业生就业工作作出部署。做好就业服务工作，既要聚力攻坚毕业季，更要把功夫下在平时。 求职技巧可以通过短期培训得到提升，专业能力和实践经验却需要日积</p>
+        <div class="angles">
+          <span>技术与教育</span><span>管理与信任</span><span>指标与成长</span><span>权责与边界</span>
+        </div>
+      </div>
+      <div class="reading-guide">
+        <b>阅读抓手</b>
+        先分清可核对的事实、作者的主张与建议，再判断建议是否回应了真实问题，又限制了谁的权利。
+      </div>
+    </section>
+    <div class="section-title"><b>02</b><h2>一周要闻快讯</h2></div>
+    <div class="news-grid">
+            <article class="brief-card">
+              <div class="brief-category">经济</div>
+              <h3>湖南东安武术搭台拓文旅 文体融合激活县域消费</h3>
+              <p class="summary">在近日举行的湖南永州市东安县第九届武术文化旅游周上，刀枪剑棍轮番展演，各类拳法套路连贯舒展。本届活动同步发布武侠主题精品旅游线路，并举办永州市青少年武术锦标赛。</p>
+              <p class="comment"><b>短评</b>单个数据只能呈现趋势的一部分，观察经济仍需结合结构变化与民生感受。</p>
+              <div class="meta">中国新闻网 · 12-16 20:52</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">生态</div>
+              <h3>生态环境部：“十四五”我国移动源污染物排放总量下降22%</h3>
+              <p class="summary">生态环境部近日发布《中国移动源环境管理年报(2026年)》。年报显示，2025年，全国移动源污染物排放总量比2020年下降22%。</p>
+              <p class="comment"><b>短评</b>生态治理从集中整治走向常态管理，说明公共议题既需要行动，也需要长期机制。</p>
+              <div class="meta">中国新闻网 · 12-17 08:10</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">科技</div>
+              <h3>OpenAI：更多网站放行 ChatGPT 智能体，头部站点屏蔽率降幅超一半</h3>
+              <p class="summary">据路透社今日援引知情人士消息，OpenAI 寻求在 IPO（首次公开募股）前获得更多信贷支持， 但遭到部分银行抵制 。 两名知情人士透露，OpenAI 近几周已接洽多家银行，希望扩大循环信贷额度。</p>
+              <p class="comment"><b>短评</b>技术进展值得关注，但真正的进步还要看成果能否稳定应用并回应公共需求。</p>
+              <div class="meta">IT之家 · 12-17 08:16</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">法治</div>
+              <h3>瑞士奢侈腕表品牌欧米茄遭数据泄露，最早 9 年前的客户信息面临风险</h3>
+              <p class="summary">当地时间 14 日，瑞士奢侈腕表品牌欧米茄披露，网络犯罪分子利用第三方软件组件的漏洞访问了客户数据，导致最早可追溯至 9 年前的客户信息泄露。 创立于 1848 年的欧米茄以潜水腕表闻名，也因参与太空探索和为奥运会提供计时服务而广为人知。</p>
+              <p class="comment"><b>短评</b>规则越清晰，公众越能理解权利与责任的边界，公共信任也越容易建立。</p>
+              <div class="meta">IT之家 · 12-17 08:22</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">要闻</div>
+              <h3>国际社会高度评价习近平主席重要讲话</h3>
+              <p class="summary">国际人士高度评价习近平主席在二十国集团领导人第二十一次峰会第一阶段会议上发表的重要讲话。他们表示，习主席的重要讲话既提出理念指引，又指明务实路径，为促进世界经济增长指引方向，注入信心。</p>
+              <p class="comment"><b>短评</b>这条新闻既呈现事实进展，也为讨论公共责任与长期影响提供了材料。</p>
+              <div class="meta">新华网 · 12-17 00:55</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">要闻</div>
+              <h3>国内首例：海底超大直径盾构机“海天号”在青岛完成原位拆解，核心部件无损回收</h3>
+              <p class="summary">据科技日报，12 月 16 日，青岛胶州湾第二隧道南线主线隧道内，随着“动力心脏”主驱动系统安全运出， 总重超 5000 吨的超大直径盾构机“海天号”顺利完成原位拆解，全部构件安全出洞，实现核心部件无损回收 。 这是 国内首例海底超大直径盾构机原位拆解作业 ，标志着我国长距离海底隧道建设技术取得重大突破。</p>
+              <p class="comment"><b>短评</b>这条新闻既呈现事实进展，也为讨论公共责任与长期影响提供了材料。</p>
+              <div class="meta">IT之家 · 12-16 23:01</div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 内容自动聚合，仅供作文学习参考 · 第 1 页</div>
+  </section>
+
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月17日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>03</b><h2>作文题</h2></div>
+    <div class="prompt-stack">
+            <article class="prompt-card">
+              <div class="prompt-type">材料作文</div>
+              <h3>阅读下面的材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>本期时评《就业指导功在平时》提到：前不久，教育部印发通知，对2027届全国普通高校毕业生就业工作作出部署。做好就业服务工作，既要聚力攻坚毕业季，更要把功夫下在平时。 求职技巧可以通过短期培训得到提升，专业能力和实践经验却需要日积</p><p>面对新的技术、制度与公共讨论，我们既要看到便利和进步，也要追问规则、责任与人的成长。</p></div>
+              <p class="prompt-task">以上材料引发了你怎样的联想和思考？请写一篇文章。</p>
+              <p class="prompt-rule">要求：选准角度，确定立意，明确文体，自拟标题；不要套作，不得抄袭；不得泄露个人信息；不少于 800 字。</p>
+              <div class="angles"><span>技术与教育</span><span>管理与信任</span><span>指标与成长</span><span>权责与边界</span></div>
+            </article>
+            
+            <article class="prompt-card">
+              <div class="prompt-type">新闻时评</div>
+              <h3>阅读下面的新闻材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>瑞士奢侈腕表品牌欧米茄遭数据泄露，最早 9 年前的客户信息面临风险。当地时间 14 日，瑞士奢侈腕表品牌欧米茄披露，网络犯罪分子利用第三方软件组件的漏洞访问了客户数据，导致最早可追溯至 9 年前的客户信息泄露。 创立于 1848 年的欧米茄以潜水腕表闻名，也因参与太空探索和为奥运会提供计时服务而广为人知。</p></div>
+              <p class="prompt-task">请结合这则新闻，自选角度，写一篇不超过 800 字的时评，表达你对事件意义、公共责任或长期影响的理解。</p>
+              <p class="prompt-rule">要求：观点明确，事实与判断分开，论证合理；不要套作，不得抄袭；不得泄露个人信息。</p>
+              <div class="angles"><span>法治</span><span>公共责任</span><span>长期影响</span></div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 时评、新闻摘要与作文题见站内对应原文 · 第 2 页</div>
+  </section>
+</body>
+</html>
