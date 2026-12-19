@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>本周见 · 2026年12月19日</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #1f2926; }
+    body {
+      font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 12mm 7mm;
+      overflow: hidden;
+      page-break-after: always;
+      background: #f5f0e6;
+    }
+    .page:last-child { page-break-after: auto; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 10mm;
+      margin-bottom: 3mm;
+      padding-bottom: 3mm;
+      border-bottom: .4mm solid #cfc4b2;
+    }
+    .brand { display: flex; align-items: center; gap: 2.5mm; }
+    .seal {
+      display: grid;
+      width: 8mm;
+      height: 8mm;
+      place-items: center;
+      color: #fff9ef;
+      background: #b14830;
+      font-size: 4.8mm;
+      line-height: 1;
+    }
+    .brand strong { font-size: 5.2mm; letter-spacing: .5mm; }
+    .date { color: #8d3c29; font-size: 3.2mm; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+      margin-bottom: 3.5mm;
+    }
+    .section-title b {
+      color: #b14830;
+      font: 700 3mm sans-serif;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 9mm;
+      font-weight: 500;
+      letter-spacing: -.4mm;
+    }
+    .lead {
+      display: grid;
+      grid-template-columns: 1fr 54mm;
+      gap: 5mm;
+      margin-bottom: 5mm;
+      break-inside: avoid;
+    }
+    .lead-main {
+      padding: 6mm;
+      background: #fffaf1;
+      border-left: 1mm solid #b14830;
+    }
+    .kicker { margin: 0 0 2mm; color: #b14830; font-size: 2.8mm; }
+    .lead h1 {
+      margin: 0 0 3mm;
+      font-size: 10.5mm;
+      font-weight: 600;
+      line-height: 1.32;
+    }
+    .lead-summary { margin: 0; font-size: 3.5mm; line-height: 1.7; }
+    .angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: 3.5mm;
+    }
+    .angles span {
+      padding: 1.3mm 2.3mm;
+      border: .2mm solid #b7c9c1;
+      border-radius: 10mm;
+      color: #2d5a4f;
+      font-size: 2.5mm;
+    }
+    .reading-guide {
+      padding: 6mm;
+      color: #fff8ed;
+      background: #2d5a4f;
+      font-size: 3.2mm;
+      line-height: 1.72;
+    }
+    .reading-guide b {
+      display: block;
+      margin-bottom: 3mm;
+      color: #bcd0c8;
+      font-size: 2.7mm;
+      letter-spacing: .5mm;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+    .brief-card {
+      height: 46mm;
+      padding: 3mm;
+      overflow: hidden;
+      background: #fffaf1;
+      border: .25mm solid #d5cab8;
+    }
+    .brief-category {
+      display: inline-block;
+      margin-bottom: 1.5mm;
+      padding: .7mm 2mm;
+      color: #2d5a4f;
+      border: .2mm solid #b7c9c1;
+      border-radius: 5mm;
+      font: 2.4mm sans-serif;
+    }
+    .brief-card h3 {
+      display: -webkit-box;
+      margin: 0 0 1.4mm;
+      overflow: hidden;
+      font-size: 3.9mm;
+      line-height: 1.35;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .brief-card .summary,
+    .brief-card .comment {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      font-size: 2.35mm;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+    }
+    .brief-card .summary { -webkit-line-clamp: 3; }
+    .brief-card .comment { margin-top: 1.2mm; -webkit-line-clamp: 2; }
+    .brief-card .comment b {
+      margin-right: 1.5mm;
+      color: #b14830;
+      font-weight: 500;
+    }
+    .meta {
+      margin-top: 1mm;
+      color: #767970;
+      font: 2.1mm sans-serif;
+    }
+    .page-footer {
+      margin-top: 3mm;
+      color: #777a72;
+      font: 2.2mm sans-serif;
+      text-align: right;
+    }
+    .prompt-stack { display: grid; gap: 8mm; }
+    .prompt-card {
+      padding: 9mm;
+      background: #fffaf1;
+      border: .25mm solid #beb3a1;
+      break-inside: avoid;
+    }
+    .prompt-type {
+      display: inline-block;
+      padding: 1.2mm 2.5mm;
+      color: #fffaf1;
+      background: #2d5a4f;
+      font: 2.7mm sans-serif;
+    }
+    .prompt-card h3 {
+      margin: 4mm 0 3mm;
+      font-size: 6mm;
+      line-height: 1.4;
+    }
+    .prompt-card h3 + .prompt-materials p:first-child { margin-top: 0; }
+    .prompt-materials {
+      padding-left: 4mm;
+      border-left: .6mm solid #b14830;
+    }
+    .prompt-materials p {
+      display: -webkit-box;
+      margin: 0 0 2mm;
+      overflow: hidden;
+      font-size: 3.6mm;
+      line-height: 1.7;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 6;
+    }
+    .prompt-task {
+      margin: 3.5mm 0 0;
+      font-size: 3.6mm;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .prompt-rule {
+      margin: 2mm 0 0;
+      color: #6f736d;
+      font: 2.9mm/1.6 sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月19日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>01</b><h2>时评</h2></div>
+    <section class="lead">
+      <div class="lead-main">
+        <p class="kicker">最新时评</p>
+        <h1>努力培养合格的社会主义建设者和接班人</h1>
+        <p class="lead-summary">青年一代有理想、有担当，国家就有前途，民族就有希望。 高校思想政治工作，事关青年扣好人生的第一粒扣子，关系党的事业后继有人。“实施新时代立德树人工程”“努力培养合格的社会主义建设者和接班人”，习</p>
+        <div class="angles">
+          <span>事实与观点</span><span>问题与原因</span><span>规则与责任</span><span>价值与选择</span>
+        </div>
+      </div>
+      <div class="reading-guide">
+        <b>阅读抓手</b>
+        先分清可核对的事实、作者的主张与建议，再判断建议是否回应了真实问题，又限制了谁的权利。
+      </div>
+    </section>
+    <div class="section-title"><b>02</b><h2>一周要闻快讯</h2></div>
+    <div class="news-grid">
+            <article class="brief-card">
+              <div class="brief-category">经济</div>
+              <h3>《2026 年中国游戏产业报告》发布：市场销售收入 3714.19 亿元、用户规模 6.87 亿均创历史新高</h3>
+              <p class="summary">2026 年度中国游戏产业年会在上海市徐汇区西岸国际会展中心举办，中国音像与数字出版协会游戏出版工作委员会主任委员敖然在会上正式对外发布了《2026 年中国游戏产业报告》。 IT之家从报告获悉，2026 年，国内游戏市场实际销售收入 3714.19 亿元，同比增长 5.88%；用户规模 6.87 亿，同比增长 0.55%。</p>
+              <p class="comment"><b>短评</b>单个数据只能呈现趋势的一部分，观察经济仍需结合结构变化与民生感受。</p>
+              <div class="meta">IT之家 · 12-18 21:02</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">生态</div>
+              <h3>广西法院助力筑牢西江生态安全法治屏障</h3>
+              <p class="summary">广西壮族自治区高级人民法院(下称：广西高院)18日介绍，该院日前发布《珠江流域(西江)生态环境司法保护白皮书》(下称：《白皮书》)及4起典型案例，展示了环境司法在重点流域保护中取得的阶段性成效。</p>
+              <p class="comment"><b>短评</b>生态治理从集中整治走向常态管理，说明公共议题既需要行动，也需要长期机制。</p>
+              <div class="meta">中国新闻网 · 12-18 21:32</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">科技</div>
+              <h3>美国国家安全局警告 AI 威胁后，微软宣布将加速部署后量子加密技术</h3>
+              <p class="summary">当地时间 18 日，微软宣布，加快为旗下关键产品和服务 部署安全性更高的后量子加密技术 。此前，美国国家安全局警告称，AI 技术突破对密码技术构成重大威胁。 业界越来越担心，AI 可能削弱现有主流加密技术的安全性，促使科技公司加速转向后量子密码技术，以抵御高性能量子计算机发起的攻击。</p>
+              <p class="comment"><b>短评</b>技术进展值得关注，但真正的进步还要看成果能否稳定应用并回应公共需求。</p>
+              <div class="meta">IT之家 · 12-19 08:24</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">文化</div>
+              <h3>北京东城拟2027年新增中学学位5100个 优化教育空间资源配置</h3>
+              <p class="summary">北京市东城区将科学应对学龄人口变动，将学位保障作为重大民生举措狠抓推进落实，计划2027年实现新增中学学位5100个。加快推进五中东师校区、171中学革新里校区等重点改扩建项目，优化教育空间资源配置。</p>
+              <p class="comment"><b>短评</b>传统文化进入校园，关键不只是活动形式，更在于能否形成持续理解与主动传承。</p>
+              <div class="meta">中国新闻网 · 12-18 21:46</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">法治</div>
+              <h3>加油站刷卡瘫痪、客户数据面临泄露：波兰两大能源巨头先后遭遇网络攻击，政府启动危机应对机制</h3>
+              <p class="summary">据外媒 BleepingComputer 报道，波兰两家大型能源企业 Orlen 和 Tauron 近日先后遭遇网络攻击，导致部分业务运营受到影响，客户数据也可能遭到泄露。</p>
+              <p class="comment"><b>短评</b>规则越清晰，公众越能理解权利与责任的边界，公共信任也越容易建立。</p>
+              <div class="meta">IT之家 · 12-19 08:28</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">要闻</div>
+              <h3>中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示</h3>
+              <p class="summary">央视网消息(新闻联播)：近日，习近平总书记对高校思想政治工作作出重要指示强调，要以新时代中国特色社会主义思想为指导，实施新时代立德树人工程，努力培养合格的社会主义建设者和接班人。总书记的重要指示在广大高校中引发热烈反响，大家表示，要深入贯彻总书记的指示精神，准确把握新形势新任务新要求，推动高校思想政治工作不断迈上新台阶。</p>
+              <p class="comment"><b>短评</b>这条新闻既呈现事实进展，也为讨论公共责任与长期影响提供了材料。</p>
+              <div class="meta">新华网 · 12-18 11:45</div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 内容自动聚合，仅供作文学习参考 · 第 1 页</div>
+  </section>
+
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月19日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>03</b><h2>作文题</h2></div>
+    <div class="prompt-stack">
+            <article class="prompt-card">
+              <div class="prompt-type">材料作文</div>
+              <h3>阅读下面的材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>本期时评《努力培养合格的社会主义建设者和接班人》提到：青年一代有理想、有担当，国家就有前途，民族就有希望。 高校思想政治工作，事关青年扣好人生的第一粒扣子，关系党的事业后继有人。“实施新时代立德树人工程”“努力培养合格的社会主义建设者和接班人”，习</p><p>面对新的技术、制度与公共讨论，我们既要看到便利和进步，也要追问规则、责任与人的成长。</p></div>
+              <p class="prompt-task">以上材料引发了你怎样的联想和思考？请写一篇文章。</p>
+              <p class="prompt-rule">要求：选准角度，确定立意，明确文体，自拟标题；不要套作，不得抄袭；不得泄露个人信息；不少于 800 字。</p>
+              <div class="angles"><span>事实与观点</span><span>问题与原因</span><span>规则与责任</span><span>价值与选择</span></div>
+            </article>
+            
+            <article class="prompt-card">
+              <div class="prompt-type">新闻时评</div>
+              <h3>阅读下面的新闻材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>加油站刷卡瘫痪、客户数据面临泄露：波兰两大能源巨头先后遭遇网络攻击，政府启动危机应对机制。据外媒 BleepingComputer 报道，波兰两家大型能源企业 Orlen 和 Tauron 近日先后遭遇网络攻击，导致部分业务运营受到影响，客户数据也可能遭到泄露。</p></div>
+              <p class="prompt-task">请结合这则新闻，自选角度，写一篇不超过 800 字的时评，表达你对事件意义、公共责任或长期影响的理解。</p>
+              <p class="prompt-rule">要求：观点明确，事实与判断分开，论证合理；不要套作，不得抄袭；不得泄露个人信息。</p>
+              <div class="angles"><span>法治</span><span>公共责任</span><span>长期影响</span></div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 时评、新闻摘要与作文题见站内对应原文 · 第 2 页</div>
+  </section>
+</body>
+</html>
