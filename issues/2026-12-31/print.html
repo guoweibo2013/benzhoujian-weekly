@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>本周见 · 2026年12月31日</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #1f2926; }
+    body {
+      font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 12mm 7mm;
+      overflow: hidden;
+      page-break-after: always;
+      background: #f5f0e6;
+    }
+    .page:last-child { page-break-after: auto; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 10mm;
+      margin-bottom: 3mm;
+      padding-bottom: 3mm;
+      border-bottom: .4mm solid #cfc4b2;
+    }
+    .brand { display: flex; align-items: center; gap: 2.5mm; }
+    .seal {
+      display: grid;
+      width: 8mm;
+      height: 8mm;
+      place-items: center;
+      color: #fff9ef;
+      background: #b14830;
+      font-size: 4.8mm;
+      line-height: 1;
+    }
+    .brand strong { font-size: 5.2mm; letter-spacing: .5mm; }
+    .date { color: #8d3c29; font-size: 3.2mm; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+      margin-bottom: 3.5mm;
+    }
+    .section-title b {
+      color: #b14830;
+      font: 700 3mm sans-serif;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 9mm;
+      font-weight: 500;
+      letter-spacing: -.4mm;
+    }
+    .lead {
+      display: grid;
+      grid-template-columns: 1fr 54mm;
+      gap: 5mm;
+      margin-bottom: 5mm;
+      break-inside: avoid;
+    }
+    .lead-main {
+      padding: 6mm;
+      background: #fffaf1;
+      border-left: 1mm solid #b14830;
+    }
+    .kicker { margin: 0 0 2mm; color: #b14830; font-size: 2.8mm; }
+    .lead h1 {
+      margin: 0 0 3mm;
+      font-size: 10.5mm;
+      font-weight: 600;
+      line-height: 1.32;
+    }
+    .lead-summary { margin: 0; font-size: 3.5mm; line-height: 1.7; }
+    .angles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: 3.5mm;
+    }
+    .angles span {
+      padding: 1.3mm 2.3mm;
+      border: .2mm solid #b7c9c1;
+      border-radius: 10mm;
+      color: #2d5a4f;
+      font-size: 2.5mm;
+    }
+    .reading-guide {
+      padding: 6mm;
+      color: #fff8ed;
+      background: #2d5a4f;
+      font-size: 3.2mm;
+      line-height: 1.72;
+    }
+    .reading-guide b {
+      display: block;
+      margin-bottom: 3mm;
+      color: #bcd0c8;
+      font-size: 2.7mm;
+      letter-spacing: .5mm;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+    .brief-card {
+      height: 46mm;
+      padding: 3mm;
+      overflow: hidden;
+      background: #fffaf1;
+      border: .25mm solid #d5cab8;
+    }
+    .brief-category {
+      display: inline-block;
+      margin-bottom: 1.5mm;
+      padding: .7mm 2mm;
+      color: #2d5a4f;
+      border: .2mm solid #b7c9c1;
+      border-radius: 5mm;
+      font: 2.4mm sans-serif;
+    }
+    .brief-card h3 {
+      display: -webkit-box;
+      margin: 0 0 1.4mm;
+      overflow: hidden;
+      font-size: 3.9mm;
+      line-height: 1.35;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .brief-card .summary,
+    .brief-card .comment {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      font-size: 2.35mm;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+    }
+    .brief-card .summary { -webkit-line-clamp: 3; }
+    .brief-card .comment { margin-top: 1.2mm; -webkit-line-clamp: 2; }
+    .brief-card .comment b {
+      margin-right: 1.5mm;
+      color: #b14830;
+      font-weight: 500;
+    }
+    .meta {
+      margin-top: 1mm;
+      color: #767970;
+      font: 2.1mm sans-serif;
+    }
+    .page-footer {
+      margin-top: 3mm;
+      color: #777a72;
+      font: 2.2mm sans-serif;
+      text-align: right;
+    }
+    .prompt-stack { display: grid; gap: 8mm; }
+    .prompt-card {
+      padding: 9mm;
+      background: #fffaf1;
+      border: .25mm solid #beb3a1;
+      break-inside: avoid;
+    }
+    .prompt-type {
+      display: inline-block;
+      padding: 1.2mm 2.5mm;
+      color: #fffaf1;
+      background: #2d5a4f;
+      font: 2.7mm sans-serif;
+    }
+    .prompt-card h3 {
+      margin: 4mm 0 3mm;
+      font-size: 6mm;
+      line-height: 1.4;
+    }
+    .prompt-card h3 + .prompt-materials p:first-child { margin-top: 0; }
+    .prompt-materials {
+      padding-left: 4mm;
+      border-left: .6mm solid #b14830;
+    }
+    .prompt-materials p {
+      display: -webkit-box;
+      margin: 0 0 2mm;
+      overflow: hidden;
+      font-size: 3.6mm;
+      line-height: 1.7;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 6;
+    }
+    .prompt-task {
+      margin: 3.5mm 0 0;
+      font-size: 3.6mm;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .prompt-rule {
+      margin: 2mm 0 0;
+      color: #6f736d;
+      font: 2.9mm/1.6 sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月31日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>01</b><h2>时评</h2></div>
+    <section class="lead">
+      <div class="lead-main">
+        <p class="kicker">最新时评 · 技术与教育</p>
+        <h1>拓宽乡村文旅发展空间</h1>
+        <p class="lead-summary">中央农村工作会议强调，促进更多人才、资金、技术等要素向乡村流动，持续激发“三农”发展动力活力。持续将AI的技术变量转化为乡村文旅的发展增量，关键在于政策重心从鼓励上项目转向培育可运营的生态。</p>
+        <div class="angles">
+          <span>技术与教育</span><span>管理与信任</span><span>指标与成长</span><span>权责与边界</span>
+        </div>
+      </div>
+      <div class="reading-guide">
+        <b>阅读抓手</b>
+        先分清可核对的事实、作者的主张与建议，再判断建议是否回应了真实问题，又限制了谁的权利。
+      </div>
+    </section>
+    <div class="section-title"><b>02</b><h2>一周要闻快讯</h2></div>
+    <div class="news-grid">
+            <article class="brief-card">
+              <div class="brief-category">航天</div>
+              <h3>国内民营航天首台：星河动力“苍穹-20”液氧甲烷发动机正式下线</h3>
+              <p class="summary">星河动力航天今天（12 月 31 日）发布博文，宣布其自主研制的苍穹-20（CQ-20）液氧甲烷发动机于昨日（12 月 30 日）在安徽池州顺利下线，正式转入整机试车验证阶段。 IT之家援引博文介绍，苍穹-20 液氧甲烷发动机是智神星二号大型可重复使用液体火箭的低温上面级主动力， 是国内民营航天首台膨胀循环液氧甲烷上面级发动机。</p>
+              <p class="comment"><b>短评</b>重大航天任务的稳定推进，既体现技术积累，也离不开长期投入与多系统协作。</p>
+              <div class="meta">IT之家 · 12-31 11:40</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">经济</div>
+              <h3>12月份中国制造业采购经理指数为49.5%</h3>
+              <p class="summary">据国家统计局网站消息，2026年12月31日国家统计局服务业调查中心和中国物流与采购联合会发布了中国采购经理指数。对此，国家统计局服务业调查中心首席统计师霍丽慧进行了解读。</p>
+              <p class="comment"><b>短评</b>单个数据只能呈现趋势的一部分，观察经济仍需结合结构变化与民生感受。</p>
+              <div class="meta">中国新闻网 · 12-31 10:31</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">生态</div>
+              <h3>深化澜湄环境合作 共绘绿色发展新篇章</h3>
+              <p class="summary">今年是澜沧江—湄公河合作首次领导人会议召开10周年。10年来，澜湄流域六国秉持睦邻友好、命运与共的初心，推动合作从搭框架、拓领域的建设期迈向强机制、重实效的深耕期，成长为最具活力和潜力的区域合作“金色样板”。在生态环境合作领域，两期澜湄环境合作战略相继落地，“绿色澜湄计划”稳步推进。</p>
+              <p class="comment"><b>短评</b>生态治理从集中整治走向常态管理，说明公共议题既需要行动，也需要长期机制。</p>
+              <div class="meta">中国新闻网 · 12-31 10:58</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">科技</div>
+              <h3>2027年“两新”政策发布 首批资金已经下达</h3>
+              <p class="summary">2027年大规模设备更新和消费品以旧换新政策正式上新，国家发展改革委最新消息显示，第一批约490亿元超长期特别国债资金支持设备更新，400亿元支持消费品以旧换新，合计约890亿元的专项资金已经赶在元旦、春节前下达。延续三年的“两新”政策今年有不少新设备、新消费品进入补贴清单。那么，到底有哪些设备上榜？为什么是这些设备优先上榜？</p>
+              <p class="comment"><b>短评</b>技术进展值得关注，但真正的进步还要看成果能否稳定应用并回应公共需求。</p>
+              <div class="meta">中国新闻网 · 12-31 11:06</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">法治</div>
+              <h3>高速电子收费车道配套新标准发布：细分 ETC 与混合车道，明年 6 月 1 日起实施</h3>
+              <p class="summary">市场监管总局（国家标准委）今日公布，《电子收费车道配套设施技术要求》国家标准（GB/T 28968—2026）将自 2027 年 6 月 1 日 起实施。</p>
+              <p class="comment"><b>短评</b>规则越清晰，公众越能理解权利与责任的边界，公共信任也越容易建立。</p>
+              <div class="meta">IT之家 · 12-31 11:02</div>
+            </article>
+            
+            <article class="brief-card">
+              <div class="brief-category">要闻</div>
+              <h3>2026中国经济回眸丨激活“大”的潜能</h3>
+              <p class="summary">“我国是有14亿多人口的超大规模市场，多层次差异化的需求潜力巨大。随着经济的持续发展和人民生活水平的提高，商品和服务供给的不断优化，新业态新场景持续涌现，我国消费市场的潜力有望逐步释放。”国家统计局新闻发言人王冠华在国新办10月19日举行的新闻发布会上回答记者提问时这样说。</p>
+              <p class="comment"><b>短评</b>这条新闻既呈现事实进展，也为讨论公共责任与长期影响提供了材料。</p>
+              <div class="meta">新华网 · 12-30 16:50</div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 内容自动聚合，仅供作文学习参考 · 第 1 页</div>
+  </section>
+
+  <section class="page">
+    <header class="top">
+      <div class="brand"><span class="seal">见</span><strong>本周见</strong></div>
+      <div class="date">2026年12月31日 · 两页版</div>
+    </header>
+    <div class="section-title"><b>03</b><h2>作文题</h2></div>
+    <div class="prompt-stack">
+            <article class="prompt-card">
+              <div class="prompt-type">材料作文</div>
+              <h3>阅读下面的材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>本期时评《拓宽乡村文旅发展空间》提到：中央农村工作会议强调，促进更多人才、资金、技术等要素向乡村流动，持续激发“三农”发展动力活力。持续将AI的技术变量转化为乡村文旅的发展增量，关键在于政策重心从鼓励上项目转向培育可运营的生态。</p><p>面对新的技术、制度与公共讨论，我们既要看到便利和进步，也要追问规则、责任与人的成长。</p></div>
+              <p class="prompt-task">以上材料引发了你怎样的联想和思考？请写一篇文章。</p>
+              <p class="prompt-rule">要求：选准角度，确定立意，明确文体，自拟标题；不要套作，不得抄袭；不得泄露个人信息；不少于 800 字。</p>
+              <div class="angles"><span>技术与教育</span><span>管理与信任</span><span>指标与成长</span><span>权责与边界</span></div>
+            </article>
+            
+            <article class="prompt-card">
+              <div class="prompt-type">新闻时评</div>
+              <h3>阅读下面的新闻材料，根据要求写作。</h3>
+              <div class="prompt-materials"><p>国内民营航天首台：星河动力“苍穹-20”液氧甲烷发动机正式下线。星河动力航天今天（12 月 31 日）发布博文，宣布其自主研制的苍穹-20（CQ-20）液氧甲烷发动机于昨日（12 月 30 日）在安徽池州顺利下线，正式转入整机试车验证阶段。 IT之家援引博文介绍，苍穹-20 液氧甲烷发动机是智神星二号大型可重复使用液体火箭的低温上面级主动力， 是国内民营航天首台膨胀循环液氧甲烷上面级发动机。</p></div>
+              <p class="prompt-task">请结合这则新闻，自选角度，写一篇不超过 800 字的时评，表达你对事件意义、公共责任或长期影响的理解。</p>
+              <p class="prompt-rule">要求：观点明确，事实与判断分开，论证合理；不要套作，不得抄袭；不得泄露个人信息。</p>
+              <div class="angles"><span>航天</span><span>公共责任</span><span>长期影响</span></div>
+            </article>
+            </div>
+    <div class="page-footer">公开测试版 · 时评、新闻摘要与作文题见站内对应原文 · 第 2 页</div>
+  </section>
+</body>
+</html>
